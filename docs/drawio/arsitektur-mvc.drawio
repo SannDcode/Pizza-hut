@@ -1,0 +1,68 @@
+<mxfile host="app.diagrams.net" modified="2026-12-20T15:35:00.000Z" agent="Draw.io" version="24.7.8" type="device">
+  <diagram id="mvc-pizzahut" name="Arsitektur MVC Laravel 10">
+    <mxGraphModel dx="1300" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Arsitektur Model-View-Controller (MVC) pada Aplikasi Pemesanan Pizza Hut (Laravel 10 + Sail)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="160" y="20" width="960" height="34" as="geometry"/>
+        </mxCell>
+
+        <!-- Client Browser -->
+        <mxCell id="browser" value="Browser Pengguna&#xa;(Pelanggan / Admin / Scan QRIS)&#xa;HTTP Localhost &amp; HTTPS Proxy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#1e293b;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="240" width="230" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Routes & Middleware -->
+        <mxCell id="router" value="Routing &amp; Middleware&#xa;routes/web.php&#xa;- TrustProxies (CF-Visitor/HTTPS)&#xa;- auth:web (Pelanggan)&#xa;- auth:staff (Admin/Superadmin)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;fontColor=#111827;fontStyle=1;fontSize=12;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="350" y="225" width="240" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- Controller -->
+        <mxCell id="ctrl" value="Controller Layer&#xa;app/Http/Controllers/&#xa;- Home, Menu, Auth, Cart, Order, Profile&#xa;- Backend: Dashboard, Kategori, Menu,&#xa;  Order (Auto Sync), User, Staff, Laporan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;fontColor=#111827;fontStyle=1;fontSize=12;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="660" y="225" width="270" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- Model -->
+        <mxCell id="model" value="Model Layer (Eloquent ORM)&#xa;app/Models/&#xa;User, Staff, MenuCategory, MenuItem,&#xa;Cart, Order, OrderItem, ImageHelper" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#111827;fontStyle=1;fontSize=12;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="660" y="80" width="270" height="95" as="geometry"/>
+        </mxCell>
+
+        <!-- MySQL DB -->
+        <mxCell id="db" value="Basis Data MySQL 8.4&#xa;(Laravel Sail Container)&#xa;db_restoran" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#1e293b;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="75" width="210" height="105" as="geometry"/>
+        </mxCell>
+
+        <!-- View -->
+        <mxCell id="view" value="View Layer (Blade Template)&#xa;resources/views/&#xa;- Runway Dark UI + Burger Nav SVG&#xa;- 5-Icon Status Tracker + QRIS SVG&#xa;- Laporan Siap Cetak (Pertemuan 12)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#15803d;fontColor=#111827;fontStyle=1;fontSize=12;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="660" y="420" width="270" height="115" as="geometry"/>
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="m1" value="1. HTTP Request" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeWidth=2;strokeColor=#334155;fontStyle=1;" edge="1" parent="1" source="browser" target="router">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="2. Dispatch" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeWidth=2;strokeColor=#334155;fontStyle=1;" edge="1" parent="1" source="router" target="ctrl">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3" value="3. Eloquent / Transaction" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;startArrow=classic;html=1;strokeWidth=2;strokeColor=#1d4ed8;fontStyle=1;" edge="1" parent="1" source="ctrl" target="model">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m4" value="4. SQL Query" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;startArrow=classic;html=1;strokeWidth=2;strokeColor=#1e293b;fontStyle=1;" edge="1" parent="1" source="model" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m5" value="5. Pass Data" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeWidth=2;strokeColor=#15803d;fontStyle=1;" edge="1" parent="1" source="ctrl" target="view">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m6" value="6. HTML / JSON Response" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;strokeWidth=2;strokeColor=#15803d;fontStyle=1;" edge="1" parent="1" source="view" target="browser">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="165" y="478"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

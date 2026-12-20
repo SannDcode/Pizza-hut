@@ -1,0 +1,52 @@
+# Laravel & Dependencies
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+
+# Environment & Secrets (NEVER commit .env)
+.env
+.env.*
+!.env.example
+.env.backup
+.env.production
+auth.json
+*.pem
+*.key
+
+# Cache, Logs & Test Artifacts
+.phpunit.result.cache
+/storage/logs/*.log
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+npm-debug.log
+yarn-error.log
+Homestead.json
+Homestead.yaml
+
+# Private Documents, NIM-bearing Reports & Heavy Reference Archives
+/.referensi/
+Laporan_Project_WebProII_Kelompok6_PizzaHut.docx
+Web Pro1.docx
+*.docx
+*.doc
+*.rar
+*.zip
+tampilan-status-pembayaran.webp
+
+# Local Tooling & Path-bearing Metadata (contains local machine paths)
+/graphify-out/
+/app/graphify-out/
+.graphifyignore
+/docs/superpowers/
+
+# IDE & OS Files
+/.fleet
+/.idea
+/.vscode
+.DS_Store
+Thumbs.db

@@ -1,0 +1,92 @@
+<mxfile host="app.diagrams.net" modified="2026-12-20T15:35:00.000Z" agent="Draw.io" version="24.7.8" type="device">
+  <diagram id="lrs-pizzahut" name="LRS db_restoran">
+    <mxGraphModel dx="1420" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Logical Record Structure (LRS) - Database db_restoran (MySQL 8.4)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="900" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- Table: users -->
+        <mxCell id="t_users" value="users" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#1e293b;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="270" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="tu_body" value="PK  email : VARCHAR(255)&#xa;     firstName : VARCHAR(255)&#xa;     lastName : VARCHAR(255)&#xa;     contact : VARCHAR(15)&#xa;     password : VARCHAR(255)&#xa;     profile_image : VARCHAR(255)&#xa;     dateCreated : TIMESTAMP" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontFamily=Courier New;fontSize=12;fontColor=#111827;" vertex="1" parent="t_users">
+          <mxGeometry y="30" width="270" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- Table: cart -->
+        <mxCell id="t_cart" value="cart" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#1e293b;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="420" width="270" height="225" as="geometry"/>
+        </mxCell>
+        <mxCell id="tc_body" value="PK  id : INT UNSIGNED AI&#xa;FK  email : VARCHAR(255)&#xa;     itemName : VARCHAR(255)&#xa;     price : DECIMAL(12,0)&#xa;     image : VARCHAR(255)&#xa;     quantity : INT&#xa;     catName : VARCHAR(255)&#xa;     total_price : DECIMAL(12,2)" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontFamily=Courier New;fontSize=12;fontColor=#111827;" vertex="1" parent="t_cart">
+          <mxGeometry y="30" width="270" height="195" as="geometry"/>
+        </mxCell>
+
+        <!-- Table: orders -->
+        <mxCell id="t_orders" value="orders" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#1e293b;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="90" width="330" height="310" as="geometry"/>
+        </mxCell>
+        <mxCell id="to_body" value="PK  order_id : INT UNSIGNED AI&#xa;FK  email : VARCHAR(255)&#xa;     firstName : VARCHAR(255)&#xa;     lastName : VARCHAR(255)&#xa;     phone : VARCHAR(15)&#xa;     address : VARCHAR(200)&#xa;     pmode : ENUM(Cash,QRIS,Card)&#xa;     payment_status : ENUM&#xa;     sub_total : DECIMAL(12,2)&#xa;     grand_total : DECIMAL(12,2)&#xa;     order_status : ENUM&#xa;     cancel_reason : VARCHAR(255)&#xa;     note : VARCHAR(255)&#xa;     order_date : TIMESTAMP" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontFamily=Courier New;fontSize=12;fontColor=#111827;" vertex="1" parent="t_orders">
+          <mxGeometry y="30" width="330" height="280" as="geometry"/>
+        </mxCell>
+
+        <!-- Table: order_items -->
+        <mxCell id="t_oi" value="order_items" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#1e293b;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="490" width="330" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="toi_body" value="PK  id : INT UNSIGNED AI&#xa;FK  order_id : INT UNSIGNED&#xa;     itemName : VARCHAR(255)&#xa;     image : VARCHAR(255)&#xa;     quantity : INT&#xa;     price : DECIMAL(12,0)&#xa;     total_price : DECIMAL(12,2)" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontFamily=Courier New;fontSize=12;fontColor=#111827;" vertex="1" parent="t_oi">
+          <mxGeometry y="30" width="330" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- Table: menucategory -->
+        <mxCell id="t_cat" value="menucategory" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#1e293b;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="90" width="320" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="tcat_body" value="PK  catId : INT UNSIGNED AI&#xa;UQ  catName : VARCHAR(255)&#xa;     dateCreated : TIMESTAMP" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontFamily=Courier New;fontSize=12;fontColor=#111827;" vertex="1" parent="t_cat">
+          <mxGeometry y="30" width="320" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Table: menuitem -->
+        <mxCell id="t_menu" value="menuitem" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#1e293b;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="280" width="320" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="tm_body" value="PK  itemId : INT UNSIGNED AI&#xa;FK  catName : VARCHAR(255)&#xa;     itemName : VARCHAR(255)&#xa;     price : DECIMAL(12,0)&#xa;     status : ENUM(Available,Unavail)&#xa;     description : TEXT&#xa;     image : VARCHAR(255)&#xa;     is_popular : TINYINT(1)&#xa;     dateCreated : TIMESTAMP&#xa;     updatedDate : TIMESTAMP" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontFamily=Courier New;fontSize=12;fontColor=#111827;" vertex="1" parent="t_menu">
+          <mxGeometry y="30" width="320" height="220" as="geometry"/>
+        </mxCell>
+
+        <!-- Table: staff -->
+        <mxCell id="t_staff" value="staff" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#1e293b;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="590" width="320" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="ts_body" value="PK  id : INT UNSIGNED AI&#xa;UQ  email : VARCHAR(100)&#xa;     firstName : VARCHAR(50)&#xa;     lastName : VARCHAR(50)&#xa;     contact : VARCHAR(15)&#xa;     role : ENUM&#xa;     password : VARCHAR(255)&#xa;     profile_image : VARCHAR(255)&#xa;     createdAt, updatedAt : TIMESTAMP" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontFamily=Courier New;fontSize=12;fontColor=#111827;" vertex="1" parent="t_staff">
+          <mxGeometry y="30" width="320" height="190" as="geometry"/>
+        </mxCell>
+
+        <!-- LRS Foreign Key Edges -->
+        <mxCell id="l1" value="1 : *" style="edgeStyle=orthogonalEdgeStyle;endArrow=ERmany;startArrow=ERone;html=1;strokeWidth=2;strokeColor=#b91c1c;fontStyle=1;" edge="1" parent="1" source="t_users" target="t_orders">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l2" value="1 : *" style="edgeStyle=orthogonalEdgeStyle;endArrow=ERmany;startArrow=ERone;html=1;strokeWidth=2;strokeColor=#b91c1c;fontStyle=1;" edge="1" parent="1" source="t_users" target="t_cart">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l3" value="1 : *" style="edgeStyle=orthogonalEdgeStyle;endArrow=ERmany;startArrow=ERone;html=1;strokeWidth=2;strokeColor=#b91c1c;fontStyle=1;" edge="1" parent="1" source="t_orders" target="t_oi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l4" value="1 : *" style="edgeStyle=orthogonalEdgeStyle;endArrow=ERmany;startArrow=ERone;html=1;strokeWidth=2;strokeColor=#b91c1c;fontStyle=1;" edge="1" parent="1" source="t_cat" target="t_menu">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l5" value="Join itemName (Rekap Kategori)" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=classic;html=1;strokeWidth=1.6;strokeColor=#475569;" edge="1" parent="1" source="t_menu" target="t_oi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="885" y="405"/>
+              <mxPoint x="885" y="595"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
