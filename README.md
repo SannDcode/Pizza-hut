@@ -41,20 +41,36 @@ cd Pizza-hut
 
 2. Pastikan berkas `.env` sudah tersedia (konfigurasi default memakai `DB_DATABASE=dbnya`, `DB_USERNAME=usernya`, `DB_PASSWORD=pwnya`).
 
-3. Jalankan kontainer web server, MySQL 8.4, dan phpMyAdmin:
+3. Jika di komputer hanya ada Docker (tanpa install PHP/Composer lokal):
+```bash
+    docker run --rm \
+        -u "$(id -u):$(id -g)" \
+        -v "$(pwd):/var/www/html" \
+        -w /var/www/html \
+        laravelsail/php81-composer:latest \
+        composer install --ignore-platform-reqs
+```
+
+klo komposer udah ke install:
+```bash
+composer install
+```
+
+4. Jalankan kontainer web server, MySQL 8.4, dan phpMyAdmin:
 
 ```bash
 ./vendor/bin/sail up -d
+./vendor/bin/sail artisan key:generate
 ```
 
-4. Jalankan migrasi basis data, seeding data awal, dan tautan penyimpanan gambar:
+5. Jalankan migrasi basis data, seeding data awal, dan tautan penyimpanan gambar:
 
 ```bash
 ./vendor/bin/sail artisan migrate:fresh --seed
 ./vendor/bin/sail artisan storage:link
 ```
 
-5. Buka aplikasi di browser:
+6. Buka aplikasi di browser:
 - Portal Pelanggan: `http://localhost`
 - Panel Admin: `http://localhost/backend/login` (atau `http://localhost/admin`)
 - phpMyAdmin: `http://127.0.0.1:8080`
